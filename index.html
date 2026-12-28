@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#111611">
+  <title>ASHFALL — Northwood, 1987</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="First person wilderness survival game"></canvas>
+    <div class="film-grain"></div><div class="vignette"></div>
+    <div class="topline"><span class="brand"><i></i> NORTHWOOD <b>FIELD SYSTEMS</b></span><span class="coordinates" id="coords">N 00° 00' · W 00° 00'</span><span class="date" id="clock">DAY 01 &nbsp; 06:42</span></div>
+    <section class="mission"><span class="eyebrow">FIELD NOTE 01 / PRIORITY</span><strong id="objective">Find the old ranger station.</strong><span id="subobjective">The radio tower should be visible from the ridge.</span></section>
+    <div class="center-mark"><span></span><b id="aim-label"></b></div>
+    <section class="status-panel"><div class="panel-title">CONDITION <span id="weather">OVERCAST</span></div><div class="meter"><label>VITALS</label><div><i id="health-fill"></i></div><b id="health-val">100</b></div><div class="meter"><label>HUNGER</label><div><i id="food-fill"></i></div><b id="food-val">84</b></div><div class="meter"><label>THIRST</label><div><i id="water-fill"></i></div><b id="water-val">72</b></div><div class="meter"><label>WARMTH</label><div><i id="warm-fill"></i></div><b id="warm-val">68</b></div><div class="status-foot"><span class="pulse"></span><span id="status-text">NO SIGNAL · 4.2 KM</span></div></section>
+    <section class="quickbar"><div class="quick-title">FIELD KIT <span>1 — 4</span></div><div class="slots"><button class="slot active" data-slot="0"><kbd>1</kbd><span class="item-icon">✣</span><b>Hatchet</b><small id="slot0">Worn</small></button><button class="slot" data-slot="1"><kbd>2</kbd><span class="item-icon">◈</span><b>Bandage</b><small id="slot1">× 1</small></button><button class="slot" data-slot="2"><kbd>3</kbd><span class="item-icon">❋</span><b>Dry berries</b><small id="slot2">× 2</small></button><button class="slot" data-slot="3"><kbd>4</kbd><span class="item-icon">⌁</span><b>Flare</b><small id="slot3">× 1</small></button></div></section>
+    <div class="prompt" id="prompt"><kbd>E</kbd><span id="prompt-text">INTERACT</span></div>
+    <div class="toast" id="toast"></div>
+    <div class="map-chip"><span class="map-dot"></span><span id="landmark">NORTHWOOD · LOWER TRAIL</span><b>M</b></div>
+    <div class="noise-tag">VHS / REC 00:14:32</div>
+    <div class="mobile-controls" id="mobile-controls"><div class="dpad"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div><div class="touch-actions"><button id="look-left">↶</button><button id="touch-use">USE</button><button id="look-right">↷</button></div></div>
+    <div class="modal" id="start-screen"><div class="modal-card intro"><div class="tiny-brand"><i></i> UNITED STATES FOREST SERVICE <span>· 1987</span></div><div class="red-stamp">MISSING PERSONS<br>CASE FILE 07-18</div><p class="eyebrow">NORTHWOOD COUNTY, OREGON</p><h1>ASH<span>FALL</span></h1><p class="intro-copy">Three nights since the storm.<br>One working radio. No road back.</p><div class="rule"></div><div class="brief"><b>FIELD OBJECTIVES</b><span><i>01</i> Find the ranger station</span><span><i>02</i> Scavenge supplies to survive</span><span><i>03</i> Reach the relay tower before dark</span></div><button class="primary" id="begin">ENTER THE WOODS <span>↗</span></button><p class="controls-copy">W A S D <small>MOVE</small> &nbsp; MOUSE <small>LOOK</small> &nbsp; E <small>USE</small> &nbsp; TAB <small>PACK</small></p><div class="save-note">A place that remembers you.</div></div></div>
+    <div class="modal hidden" id="inventory-screen"><div class="modal-card inventory-card"><div class="modal-heading"><div><p class="eyebrow">PERSONAL EFFECTS / 01</p><h2>FIELD PACK</h2></div><button class="close-button" id="close-pack">ESC ×</button></div><div class="pack-grid" id="pack-grid"></div><div class="craft-section"><p class="eyebrow">QUICK CRAFT</p><div class="recipes"><button class="recipe" data-recipe="bandage"><span>＋</span><div><b>Cloth bandage</b><small>2 cloth · stops bleeding</small></div><kbd>CRAFT</kbd></button><button class="recipe" data-recipe="fire"><span>⌁</span><div><b>Firewood bundle</b><small>3 wood · warmth + light</small></div><kbd>CRAFT</kbd></button><button class="recipe" data-recipe="spear"><span>╱</span><div><b>Crude spear</b><small>2 wood · 1 stone · defense</small></div><kbd>CRAFT</kbd></button></div></div><p class="pack-hint">TAB OR ESC TO RETURN TO NORTHWOOD</p></div></div>
+    <div class="modal hidden" id="ending-screen"><div class="modal-card ending"><p class="eyebrow">NORTHWOOD COUNTY · INCIDENT REPORT</p><h2 id="ending-title">NO SIGNAL</h2><p id="ending-text">The woods take what the storm leaves behind.</p><button class="primary" id="restart">TRY AGAIN <span>↗</span></button></div></div>
+    <div class="map-modal hidden" id="map-screen"><div><span>FIELD MAP / NORTHWOOD PRESERVE</span><button id="close-map">×</button><canvas id="map-canvas" width="360" height="360"></canvas><small>● YOU &nbsp; ◇ STATION &nbsp; ✦ RELAY TOWER</small></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
